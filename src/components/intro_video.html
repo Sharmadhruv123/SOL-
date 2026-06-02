@@ -1,0 +1,54 @@
+<!-- Intro Video Section -->
+<section id="intro-video" class="intro-video-section">
+  <div class="ambient-glow"></div>
+  <div class="container intro-video-inner">
+    <p class="intro-video-tagline">Experience The Energy</p>
+    <h2 class="intro-video-title">
+      Witness the <strong>Transformation.</strong>
+    </h2>
+
+    <!-- Cinematic Video Player -->
+    <div class="cinema-player" id="cinema-player">
+      <video
+        src="assets/video/sajan_intro.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        class="cinema-video"
+        id="cinema-video-el"
+      ></video>
+      <div
+        class="cinema-overlay"
+        id="cinema-overlay"
+        onclick="playVideoInline()"
+      ></div>
+
+      <!-- Hover indicator -->
+      <div
+        class="cinema-hover-label"
+        id="cinema-hover-label"
+        onclick="playVideoInline()"
+      >
+        <span><i class="fa-solid fa-play"></i> &nbsp;Play Video</span>
+      </div>
+
+      <!-- Progress strip -->
+      <div class="cinema-progress-bar" id="cinema-progress-bar">
+        <div class="cinema-progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Quote -->
+    <!-- <div class="intro-quote-block">
+        <div class="intro-quote-mark">
+          <i class="fa-solid fa-quote-left"></i>
+        </div>
+        <h3 class="intro-quote-text">
+          "Sajan is doing commendable work for the development of the country. I really appreciate his efforts and dedication towards building the next generation. Keep up the good work."
+        </h3>
+        <div class="intro-quote-divider"></div>
+        <p class="intro-quote-author">His Holiness Dalai Lama, Spiritual Leader</p>
+      </div> -->
+  </div>
+</section>

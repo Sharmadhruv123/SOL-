@@ -1,0 +1,19 @@
+<!-- Video Fullscreen Modal -->
+<div class="video-modal-overlay" id="video-modal" onclick="closeVideoModal()">
+  <div class="video-modal-content" onclick="event.stopPropagation()">
+    <button
+      class="video-modal-close"
+      onclick="closeVideoModal()"
+      aria-label="Close video"
+    >
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <video
+      src="assets/video/sajan_intro.mp4"
+      controls
+      autoplay
+      id="video-modal-player"
+      class="video-modal-video"
+    ></video>
+  </div>
+</div>

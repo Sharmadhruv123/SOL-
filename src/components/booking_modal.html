@@ -1,0 +1,164 @@
+<!-- Booking Modal Container (Sleek Glassmorphic Form) -->
+<div class="modal-overlay" id="booking-modal">
+  <div class="modal-card glass-card">
+    <button
+      class="modal-close"
+      onclick="closeBookingModal()"
+      aria-label="Close Modal"
+    >
+      &times;
+    </button>
+
+    <!-- Booking Form -->
+    <div id="booking-form-wrapper">
+      <div class="modal-header">
+        <h2 class="modal-title">
+          <i class="fa-solid fa-ticket text-highlight"></i> Reserve Your Seats
+        </h2>
+        <p class="modal-subtitle">
+          100% Free Entry | Prior registration is mandatory
+        </p>
+      </div>
+
+      <form id="sol-booking-form" onsubmit="handleFormSubmission(event)">
+        <div class="form-group">
+          <label for="fullname"
+            >Full Name <span class="required">*</span></label
+          >
+          <div class="input-wrapper">
+            <i class="fa-solid fa-user input-icon"></i>
+            <input
+              type="text"
+              id="fullname"
+              name="fullname"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="mobile_number"
+            >Mobile Number (WhatsApp) <span class="required">*</span></label
+          >
+          <div class="input-wrapper">
+            <i class="fa-brands fa-whatsapp input-icon"></i>
+            <input
+              type="tel"
+              id="mobile_number"
+              name="mobile_number"
+              placeholder="10-digit mobile number"
+              pattern="^[0-9]{10}$"
+              maxlength="10"
+              title="Please enter a valid 10-digit mobile number"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email"
+            >Email Address <span class="required">*</span></label
+          >
+          <div class="input-wrapper">
+            <i class="fa-solid fa-envelope input-icon"></i>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="example@domain.com"
+              pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+              title="Please enter a valid email address"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="no_of_people"
+            >Number of People Attending <span class="required">*</span></label
+          >
+          <div class="input-wrapper">
+            <i class="fa-solid fa-users input-icon"></i>
+            <input
+              type="number"
+              id="no_of_people"
+              name="no_of_people"
+              min="1"
+              max="5"
+              value="1"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="seminar_id"
+            >Preferred Location for LIVE Program
+            <span class="required">*</span></label
+          >
+          <div class="input-wrapper">
+            <i class="fa-solid fa-location-dot input-icon"></i>
+            <select id="seminar_id" name="seminar_id" required>
+              <option value="" disabled selected>
+                Select Preferred Location
+              </option>
+              <!-- Locations will be populated dynamically or fallback to static list -->
+            </select>
+          </div>
+        </div>
+
+        <div class="form-error-msg" id="submit-error-container"></div>
+
+        <div class="form-actions">
+          <button
+            type="submit"
+            class="cta-button primary-cta submit-btn"
+            id="submit-btn-el"
+          >
+            <span id="btn-text">Confirm My Registration</span>
+            <span id="btn-loader" class="hidden"
+              ><i class="fa-solid fa-spinner fa-spin"></i> Submitting...</span
+            >
+          </button>
+        </div>
+      </form>
+
+      <div class="modal-footer-info">
+        <p>
+          <i class="fa-solid fa-shield-halved"></i> Your contact details are
+          secure. We only send event coordinates and ticketing details via
+          WhatsApp & email.
+        </p>
+      </div>
+    </div>
+
+    <!-- Success Screen -->
+    <div id="booking-success-wrapper" class="hidden text-center">
+      <div class="success-icon-wrapper">
+        <i class="fa-solid fa-circle-check success-check-icon"></i>
+      </div>
+      <h2 class="text-highlight mb-3">Thank You!</h2>
+      <p class="lead-text mb-4">
+        Your registration request has been successfully received.
+      </p>
+
+      <div class="success-details-box glass-card mb-4 text-left">
+        <p>
+          <i class="fa-solid fa-envelope text-highlight"></i>
+          <strong>Check Your Email:</strong> We have sent the confirmation steps
+          to your registered email address.
+        </p>
+        <p class="mt-2">
+          <i class="fa-solid fa-clock text-highlight"></i>
+          <strong>Delivery Note:</strong> Due to heavy traffic, registration
+          emails or WhatsApp codes may take up to 4 hours to reach you.
+        </p>
+      </div>
+
+      <button class="cta-button secondary-cta" onclick="closeBookingModal()">
+        Close Window
+      </button>
+    </div>
+  </div>
+</div>
